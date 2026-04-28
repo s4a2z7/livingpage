@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVING COLLECTION — 가구 상세페이지</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAFAF7;
+    --charcoal: #1C1C1A;
+    --dark: #0E0E0C;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --rust: #B85C38;
+    --sage: #7A8C6E;
+    --dusty-blue: #8FA3B1;
+    --nordic-white: #F7F6F2;
+    --nordic-beige: #E8E2D5;
+    --forest: #2D4A3E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────── */
+  .hero {
+    height: 100vh;
+    background: var(--charcoal);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #999;
+    line-height: 1.8;
+    max-width: 340px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    padding: 14px 36px;
+    background: transparent;
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid #444;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.15) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #2a2620 0%, #1a1814 40%, #0e0c0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-sofa-art {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 90%;
+    height: 70%;
+  }
+
+  /* SVG sofa illustration */
+  .sofa-svg { width: 100%; height: 100%; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: #444;
+  }
+
+  /* ── SECTION LABEL ─────────────────────── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.2;
+  }
+
+  /* ── SECTION 01: MINIMAL MODERN ─────────── */
+  .s01 {
+    min-height: 100vh;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .s01-visual {
+    background: #EDEDEA;
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+  }
+
+  .s01-bg-text {
+    position: absolute;
+    bottom: -20px;
+    left: -10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(0,0,0,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .s01-img-mock {
+    position: absolute;
+    inset: 40px;
+    background: linear-gradient(145deg, #e8e4de 0%, #d5d0c8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sofa mockup shapes */
+  .mock-sofa {
+    position: relative;
+    width: 320px;
+    height: 180px;
+  }
+  .sofa-seat {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 80px;
+    background: #C8BFB0;
+    border-radius: 8px 8px 4px 4px;
+  }
+  .sofa-back {
+    position: absolute;
+    bottom: 55px;
+    left: 0; right: 0;
+    height: 110px;
+    background: #D4CBB8;
+    border-radius: 10px 10px 0 0;
+  }
+  .sofa-arm-l, .sofa-arm-r {
+    position: absolute;
+    bottom: 0;
+    width: 40px;
+    height: 100px;
+    background: #C0B7A4;
+    border-radius: 6px;
+  }
+  .sofa-arm-l { left: 0; }
+  .sofa-arm-r { right: 0; }
+  .sofa-leg {
+    position: absolute;
+    bottom: -16px;
+    width: 8px;
+    height: 20px;
+    background: #8A7D6B;
+    border-radius: 2px;
+  }
+  .sofa-cushion {
+    position: absolute;
+    background: #BDB4A2;
+    border-radius: 6px;
+  }
+
+  .tag-badge {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--charcoal);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .s01-content {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .style-no {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    font-weight: 300;
+    color: rgba(0,0,0,0.06);
+    line-height: 1;
+    margin-bottom: -30px;
+    margin-left: -4px;
+  }
+
+  .s-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  .s-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .s-desc {
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2;
+    color: #666;
+    max-width: 380px;
+  }
+
+  .feature-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--charcoal);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .feature-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .feature-text span {
+    font-size: 12px;
+    color: #888;
+    font-weight: 300;
+  }
+
+  .price-row {
+    margin-top: 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+  }
+  .price-sub {
+    font-size: 13px;
+    color: #999;
+    text-decoration: line-through;
+  }
+  .price-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--rust);
+    color: white;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTION 02: NATURAL WOOD ───────────── */
+  .s02 {
+    background: #F2EDE4;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s02::before {
+    content: 'NATURE';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 260px;
+    font-weight: 300;
+    color: rgba(0,0,0,0.03);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .s02-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .s02-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+
+  .s02-title-block .section-label { color: var(--forest); }
+
+  .s02-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: #2A1F0E;
+  }
+
+  .s02-title em {
+    font-style: italic;
+    color: #8B6914;
+  }
+
+  .s02-desc-block {
+    padding-top: 20px;
+    border-top: 1px solid #C8BFA8;
+  }
+
+  .s02-desc {
+    font-size: 14px;
+    line-height: 2;
+    color: #7A6B52;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .wood-spec {
+    display: flex;
+    gap: 32px;
+  }
+
+  .wood-spec-item {
+    text-align: center;
+  }
+  .wood-spec-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #8B6914;
+    display: block;
+  }
+  .wood-spec-item .lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9A8A70;
+    text-transform: uppercase;
+  }
+
+  .s02-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .s02-card {
+    position: relative;
+    overflow: hidden;
+    background: #E8DFD0;
+    border-radius: 2px;
+  }
+
+  .s02-card-main { min-height: 520px; }
+  .s02-card-sm { min-height: 252px; }
+
+  .s02-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 28px;
+    background: linear-gradient(to top, rgba(30,20,5,0.7) 0%, transparent 100%);
+    color: white;
+  }
+
+  .s02-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .s02-card-mat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  /* Furniture illustrations for s02 */
+  .table-art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mock-table {
+    position: relative;
+    width: 260px;
+    height: 180px;
+  }
+  .table-top {
+    position: absolute;
+    top: 30px;
+    left: 0; right: 0;
+    height: 18px;
+    background: #A07850;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .table-leg {
+    position: absolute;
+    bottom: 0;
+    width: 10px;
+    background: #8A6440;
+    border-radius: 2px;
+  }
+
+  /* ── SECTION 03: LUXURY DARK ────────────── */
+  .s03 {
+    background: var(--dark);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .s03-left {
+    padding: 100px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .s03-left::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    opacity: 0.3;
+  }
+
+  .s03-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .s03-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .s03-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .s03-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .s03-desc {
+    margin-top: 28px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2;
+    color: #777;
+    max-width: 360px;
+  }
+
+  .luxury-features {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .lux-feat {
+    padding: 24px;
+    border: 1px solid #222;
+    margin: -1px 0 0 -1px;
+    transition: background 0.3s;
+  }
+  .lux-feat:hover { background: #181612; }
+
+  .lux-feat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .lux-feat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .lux-feat-desc {
+    font-size: 12px;
+    color: #555;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .s03-price {
+    margin-top: 48px;
+    padding: 28px;
+    border: 1px solid #222;
+    background: linear-gradient(135deg, #1a1510 0%, #0e0c08 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .s03-price-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .s03-price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .s03-right {
+    position: relative;
+    overflow: hidden;
+    background: #0A0806;
+  }
+
+  .s03-decor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+  }
+
+  .mock-bed {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: 340px;
+  }
+
+  .bed-headboard {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(145deg, #2A1F10 0%, #1A1208 100%);
+    border-radius: 4px 4px 0 0;
+    border-top: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bed-headboard-detail {
+    width: 80%;
+    height: 80%;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bed-frame {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(145deg, #1E1509 0%, #110D05 100%);
+    border: 1px solid #2A2010;
+  }
+
+  .bed-mattress {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(145deg, #3A2E1E 0%, #2A2010 100%);
+    border-radius: 0 0 4px 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bed-mattress::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px; right: 12px;
+    height: 24px;
+    background: rgba(201,169,110,0.15);
+    border-radius: 2px;
+  }
+
+  .s03-gold-line {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* ── SECTION 04: NORDIC / SHELF ─────────── */
+  .s04 {
+    background: var(--nordic-white);
+    padding: 120px 0;
+  }
+
+  .s04-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .s04-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .s04-header .section-label {
+    justify-content: center;
+    color: var(--forest);
+    margin-bottom: 20px;
+  }
+  .s04-header .section-label::after { display: none; }
+
+  .s04-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    color: #1A2A20;
+    line-height: 1.1;
+  }
+
+  .s04-title em { font-style: italic; color: var(--forest); }
+
+  .s04-subtitle {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 300;
+    color: #8A9A86;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .s04-products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .s04-product {
+    background: white;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s04-product:hover { transform: translateY(-6px); }
+
+  .s04-product-visual {
+    height: 280px;
+    background: var(--nordic-beige);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .s04-product-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.05) 100%);
+  }
+
+  .s04-product-info {
+    padding: 24px;
+    border-top: 2px solid var(--nordic-beige);
+  }
+
+  .s04-product-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .s04-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #1A2A20;
+    margin-bottom: 4px;
+  }
+
+  .s04-product-mat {
+    font-size: 12px;
+    color: #9A9A90;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .s04-product-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--forest);
+    font-weight: 400;
+  }
+
+  /* Mock furniture for Nordic section */
+  .mock-shelf {
+    position: relative;
+    width: 100px;
+    height: 160px;
+  }
+  .shelf-plank {
+    position: absolute;
+    left: 0; right: 0;
+    height: 8px;
+    background: #C8B898;
+    border-radius: 2px;
+  }
+  .shelf-side {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 8px;
+    background: #C0B090;
+    border-radius: 2px;
+  }
+  .shelf-item {
+    position: absolute;
+    border-radius: 1px;
+  }
+
+  /* ── FOOTER CTA ─────────────────────────── */
+  .footer-cta {
+    background: var(--charcoal);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: 'LIVING';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 300px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .footer-cta-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .footer-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .footer-cta-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .footer-cta-sub {
+    font-size: 14px;
+    color: #666;
+    font-weight: 300;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .footer-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-nav {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #555;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #333;
+    letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ─────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* ── STICKY NAV ─────────────────────────── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(14,14,12,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .nav-icon {
+    color: #888;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s;
+    text-decoration: none;
+  }
+  .nav-icon:hover { color: var(--gold); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero, .s01, .s03 { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .s02-header, .s04-products { grid-template-columns: 1fr; }
+    .s02-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .s01-content, .s03-left { padding: 60px 30px; }
+    .s04-inner, .s02-inner { padding: 0 30px; }
+    .footer-cta { padding: 80px 30px; }
+    .footer-nav { flex-direction: column; text-align: center; }
+    .luxury-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Maison</a>
+  <ul class="nav-links">
+    <li><a href="#minimal">소파</a></li>
+    <li><a href="#natural">다이닝</a></li>
+    <li><a href="#luxury">침실</a></li>
+    <li><a href="#nordic">수납</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="nav-icon">♡</a>
+    <a href="#" class="nav-icon">☰</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">2025 COLLECTION — MAISON LIVING</p>
+    <h1 class="hero-title">
+      공간을<br>
+      <em>완성하는</em><br>
+      가구
+    </h1>
+    <p class="hero-sub">당신의 일상이 머무는 공간.<br>소재와 형태, 그리고 감각이 만나<br>진정한 휴식을 완성합니다.</p>
+    <div class="hero-cta">
+      <a href="#minimal" class="btn-primary">컬렉션 보기</a>
+      <a href="#" class="btn-ghost">룩북 다운로드</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <!-- Decorative geometric background -->
+      <svg viewBox="0 0 600 700" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.3">
+        <circle cx="400" cy="200" r="200" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="400" cy="200" r="140" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="400" cy="200" r="80" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.2"/>
+        <line x1="200" y1="0" x2="600" y2="700" stroke="#C9A96E" stroke-width="0.3" opacity="0.2"/>
+        <line x1="0" y1="300" x2="600" y2="400" stroke="#C9A96E" stroke-width="0.3" opacity="0.2"/>
+      </svg>
+      <!-- Large sofa silhouette -->
+      <svg viewBox="0 0 500 300" style="position:absolute;bottom:60px;left:20px;right:20px;width:90%;animation:float 5s ease-in-out infinite;">
+        <!-- Sofa body -->
+        <rect x="30" y="80" width="440" height="140" rx="12" fill="#2A2520"/>
+        <!-- Back cushions -->
+        <rect x="50" y="60" width="120" height="100" rx="10" fill="#342F28"/>
+        <rect x="190" y="55" width="120" height="105" rx="10" fill="#3A3428"/>
+        <rect x="330" y="60" width="120" height="100" rx="10" fill="#342F28"/>
+        <!-- Seat cushions -->
+        <rect x="50" y="170" width="120" height="50" rx="8" fill="#3A3428"/>
+        <rect x="190" y="168" width="120" height="52" rx="8" fill="#403830"/>
+        <rect x="330" y="170" width="120" height="50" rx="8" fill="#3A3428"/>
+        <!-- Arms -->
+        <rect x="10" y="90" width="50" height="110" rx="10" fill="#242018"/>
+        <rect x="440" y="90" width="50" height="110" rx="10" fill="#242018"/>
+        <!-- Legs -->
+        <rect x="60" y="218" width="12" height="28" rx="3" fill="#C9A96E"/>
+        <rect x="180" y="218" width="12" height="28" rx="3" fill="#C9A96E"/>
+        <rect x="308" y="218" width="12" height="28" rx="3" fill="#C9A96E"/>
+        <rect x="428" y="218" width="12" height="28" rx="3" fill="#C9A96E"/>
+        <!-- Throw pillow -->
+        <ellipse cx="160" cy="155" rx="35" ry="22" fill="#C9A96E" opacity="0.7"/>
+        <!-- Gold trim detail -->
+        <rect x="10" y="90" width="480" height="2" rx="1" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    SCROLL DOWN
+  </div>
+</section>
+
+<!-- SECTION 01: MINIMAL MODERN -->
+<section class="s01" id="minimal">
+  <div class="s01-visual">
+    <span class="s01-bg-text">01</span>
+    <div class="s01-img-mock">
+      <!-- Minimal sofa SVG -->
+      <svg viewBox="0 0 420 240" width="380" style="animation:float 6s ease-in-out infinite;">
+        <!-- Sofa base -->
+        <rect x="20" y="100" width="380" height="90" rx="8" fill="#C8BFB0"/>
+        <!-- Back -->
+        <rect x="20" y="40" width="380" height="80" rx="8" fill="#D4CBB8"/>
+        <!-- Cushion lines -->
+        <line x1="157" y1="40" x2="157" y2="120" stroke="#BFB5A0" stroke-width="2"/>
+        <line x1="263" y1="40" x2="263" y2="120" stroke="#BFB5A0" stroke-width="2"/>
+        <!-- Seat cushion lines -->
+        <line x1="157" y1="100" x2="157" y2="190" stroke="#BFB5A0" stroke-width="1.5"/>
+        <line x1="263" y1="100" x2="263" y2="190" stroke="#BFB5A0" stroke-width="1.5"/>
+        <!-- Arms -->
+        <rect x="0" y="60" width="30" height="130" rx="6" fill="#BEB5A2"/>
+        <rect x="390" y="60" width="30" height="130" rx="6" fill="#BEB5A2"/>
+        <!-- Legs - thin metal -->
+        <rect x="60" y="185" width="6" height="28" rx="2" fill="#8A7D6B"/>
+        <rect x="180" y="185" width="6" height="28" rx="2" fill="#8A7D6B"/>
+        <rect x="234" y="185" width="6" height="28" rx="2" fill="#8A7D6B"/>
+        <rect x="354" y="185" width="6" height="28" rx="2" fill="#8A7D6B"/>
+        <!-- Accent pillow -->
+        <rect x="70" y="115" width="55" height="40" rx="6" fill="#8A9A8E" opacity="0.8"/>
+        <rect x="295" y="118" width="55" height="38" rx="6" fill="#C9A96E" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="tag-badge">NEW<br>2025</div>
+  </div>
+  <div class="s01-content">
+    <div class="section-label" style="color:var(--charcoal)">01 — MINIMAL MODERN</div>
+    <div class="style-no">01</div>
+    <h2 class="s-title">비움으로<br><em>채우는</em> 공간</h2>
+    <p class="s-desc">군더더기 없는 선과 면. 미니멀한 디자인은 공간에 여유를 더하고, 집중해야 할 것에만 집중하게 합니다. 패브릭의 텍스처가 정제된 형태와 만나 조용한 아름다움을 만들어냅니다.</p>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">◈</div>
+        <div class="feature-text">
+          <strong>벨벳 패브릭 — 그레이지</strong>
+          <span>방염 처리 · 펫 프렌들리 소재 적용</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">◈</div>
+        <div class="feature-text">
+          <strong>스테인리스 슬림 레그</strong>
+          <span>헤어라인 처리 · 하중 200kg 내구</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">◈</div>
+        <div class="feature-text">
+          <strong>고밀도 우레탄 폼</strong>
+          <span>복원력 85% 이상 · 10년 품질보증</span>
+        </div>
+      </div>
+    </div>
+    <div class="price-row">
+      <span class="price-main">₩ 1,240,000</span>
+      <span class="price-sub">₩ 1,580,000</span>
+      <span class="price-badge">−21%</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: NATURAL WOOD -->
+<section class="s02" id="natural">
+  <div class="s02-inner">
+    <div class="s02-header">
+      <div class="s02-title-block">
+        <div class="section-label" style="color:#8B6914">02 — NATURAL WOOD</div>
+        <h2 class="s02-title">자연이<br><em>깃든</em> 결</h2>
+      </div>
+      <div class="s02-desc-block">
+        <p class="s02-desc">원목이 가진 고유한 결과 온도감을 그대로 담았습니다. 시간이 흐를수록 깊어지는 오일 피니시는 나무의 이야기를 공간에 새겨나갑니다.</p>
+        <div class="wood-spec">
+          <div class="wood-spec-item">
+            <span class="num">15</span>
+            <span class="lbl">년 내구성</span>
+          </div>
+          <div class="wood-spec-item">
+            <span class="num">3</span>
+            <span class="lbl">가지 수종</span>
+          </div>
+          <div class="wood-spec-item">
+            <span class="num">100</span>
+            <span class="lbl">% 원목</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s02-grid">
+      <!-- Main card -->
+      <div class="s02-card s02-card-main">
+        <svg viewBox="0 0 400 520" style="width:100%;height:100%;position:absolute;inset:0">
+          <rect width="400" height="520" fill="#DDD4C0"/>
+          <!-- table top -->
+          <rect x="60" y="140" width="280" height="20" rx="4" fill="#A07850"/>
+          <rect x="50" y="135" width="300" height="12" rx="3" fill="#B08860"/>
+          <!-- wood grain lines -->
+          <line x1="60" y1="140" x2="340" y2="140" stroke="#906840" stroke-width="0.8" opacity="0.5"/>
+          <line x1="60" y1="148" x2="340" y2="148" stroke="#906840" stroke-width="0.6" opacity="0.4"/>
+          <line x1="100" y1="135" x2="110" y2="162" stroke="#906840" stroke-width="0.5" opacity="0.5"/>
+          <line x1="200" y1="135" x2="205" y2="162" stroke="#906840" stroke-width="0.5" opacity="0.4"/>
+          <line x1="300" y1="135" x2="295" y2="162" stroke="#906840" stroke-width="0.5" opacity="0.5"/>
+          <!-- legs -->
+          <rect x="90" y="160" width="14" height="200" rx="4" fill="#8A6440"/>
+          <rect x="296" y="160" width="14" height="200" rx="4" fill="#8A6440"/>
+          <!-- cross bar -->
+          <rect x="90" y="300" width="220" height="8" rx="3" fill="#9A7450"/>
+          <!-- chairs suggestion -->
+          <rect x="130" y="360" width="60" height="60" rx="4" fill="#B8A888" opacity="0.6"/>
+          <rect x="210" y="360" width="60" height="60" rx="4" fill="#B8A888" opacity="0.6"/>
+          <!-- decoration items on table -->
+          <rect x="175" y="110" width="10" height="30" rx="2" fill="#7A5830"/>
+          <ellipse cx="180" cy="108" rx="14" ry="10" fill="#4A7040"/>
+          <rect x="220" y="120" width="30" height="20" rx="3" fill="#9A7850" opacity="0.8"/>
+          <circle cx="130" cy="128" r="12" fill="none" stroke="#7A5830" stroke-width="2"/>
+        </svg>
+        <div class="s02-card-content">
+          <div class="s02-card-name">오크 익스텐션 다이닝</div>
+          <div class="s02-card-mat">OAK SOLID WOOD — 4~8인 확장형</div>
+        </div>
+      </div>
+
+      <!-- Side cards -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="s02-card s02-card-sm">
+          <svg viewBox="0 0 200 252" style="width:100%;height:100%;position:absolute;inset:0">
+            <rect width="200" height="252" fill="#E0D5C0"/>
+            <!-- Chair -->
+            <rect x="50" y="80" width="100" height="10" rx="3" fill="#9A7850"/>
+            <rect x="60" y="90" width="80" height="70" rx="4" fill="#B8A880"/>
+            <rect x="40" y="30" width="120" height="60" rx="6" fill="#C8B890"/>
+            <rect x="56" y="160" width="10" height="60" rx="3" fill="#8A6840"/>
+            <rect x="134" y="160" width="10" height="60" rx="3" fill="#8A6840"/>
+            <!-- cushion texture -->
+            <line x1="60" y1="90" x2="140" y2="90" stroke="#A89870" stroke-width="0.8"/>
+            <line x1="60" y1="115" x2="140" y2="115" stroke="#A89870" stroke-width="0.8"/>
+            <line x1="60" y1="140" x2="140" y2="140" stroke="#A89870" stroke-width="0.8"/>
+          </svg>
+          <div class="s02-card-content">
+            <div class="s02-card-name">패딩 다이닝 체어</div>
+            <div class="s02-card-mat">WALNUT + LINEN</div>
+          </div>
+        </div>
+        <div class="s02-card s02-card-sm">
+          <svg viewBox="0 0 200 252" style="width:100%;height:100%;position:absolute;inset:0">
+            <rect width="200" height="252" fill="#D8D0BC"/>
+            <!-- Side table -->
+            <ellipse cx="100" cy="90" rx="70" ry="18" fill="#B08860"/>
+            <ellipse cx="100" cy="88" rx="70" ry="16" fill="#C09870"/>
+            <rect x="94" y="106" width="12" height="110" rx="4" fill="#906840"/>
+            <ellipse cx="100" cy="218" rx="30" ry="8" fill="#806030"/>
+            <!-- vase -->
+            <rect x="70" y="50" width="20" height="40" rx="6" fill="#8A9A8E"/>
+            <rect x="75" y="30" width="10" height="24" rx="2" fill="#7A8A7E"/>
+            <line x1="80" y1="30" x2="74" y2="10" stroke="#4A6A40" stroke-width="1.5"/>
+            <line x1="80" y1="28" x2="88" y2="8" stroke="#4A6A40" stroke-width="1.5"/>
+            <line x1="80" y1="26" x2="80" y2="5" stroke="#4A6A40" stroke-width="1.5"/>
+          </svg>
+          <div class="s02-card-content">
+            <div class="s02-card-name">라운드 사이드 테이블</div>
+            <div class="s02-card-mat">BEECH WOOD</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right cards -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="s02-card s02-card-sm">
+          <svg viewBox="0 0 200 252" style="width:100%;height:100%;position:absolute;inset:0">
+            <rect width="200" height="252" fill="#EAE0CC"/>
+            <!-- Bench -->
+            <rect x="30" y="100" width="140" height="18" rx="4" fill="#A07850"/>
+            <rect x="30" y="100" width="140" height="9" rx="4" fill="#B08860"/>
+            <rect x="40" y="118" width="14" height="80" rx="3" fill="#8A6840"/>
+            <rect x="146" y="118" width="14" height="80" rx="3" fill="#8A6840"/>
+            <rect x="40" y="165" width="120" height="8" rx="3" fill="#9A7650"/>
+            <!-- cushion on bench -->
+            <rect x="38" y="90" width="124" height="14" rx="4" fill="#C8B898"/>
+          </svg>
+          <div class="s02-card-content">
+            <div class="s02-card-name">우드 벤치</div>
+            <div class="s02-card-mat">ASH WOOD — 3인용</div>
+          </div>
+        </div>
+        <div class="s02-card s02-card-sm">
+          <svg viewBox="0 0 200 252" style="width:100%;height:100%;position:absolute;inset:0">
+            <rect width="200" height="252" fill="#E2D8C4"/>
+            <!-- Bookshelf -->
+            <rect x="40" y="20" width="120" height="220" rx="4" fill="#B09070"/>
+            <rect x="40" y="20" width="120" height="6" rx="2" fill="#C0A080"/>
+            <rect x="40" y="85" width="120" height="6" rx="2" fill="#C0A080"/>
+            <rect x="40" y="150" width="120" height="6" rx="2" fill="#C0A080"/>
+            <!-- Books -->
+            <rect x="50" y="30" width="12" height="52" rx="1" fill="#8A6A50"/>
+            <rect x="64" y="34" width="10" height="48" rx="1" fill="#C9A96E"/>
+            <rect x="76" y="30" width="14" height="52" rx="1" fill="#6A8A70"/>
+            <rect x="92" y="36" width="10" height="46" rx="1" fill="#9A7060"/>
+            <rect x="104" y="30" width="12" height="52" rx="1" fill="#7A8A9A"/>
+            <rect x="118" y="34" width="10" height="48" rx="1" fill="#A07850"/>
+            <!-- small decor -->
+            <rect x="54" y="100" width="20" height="44" rx="2" fill="#C9A96E" opacity="0.8"/>
+            <circle cx="110" cy="120" r="14" fill="none" stroke="#8A6840" stroke-width="2"/>
+          </svg>
+          <div class="s02-card-content">
+            <div class="s02-card-name">월넛 오픈 선반</div>
+            <div class="s02-card-mat">WALNUT — 3단</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: LUXURY DARK -->
+<section class="s03" id="luxury">
+  <div class="s03-left">
+    <div class="s03-eyebrow">03 — LUXURY BEDROOM</div>
+    <h2 class="s03-title">밤이<br>깊어지면<br><em>더 빛나는</em></h2>
+    <p class="s03-desc">침실은 하루의 시작과 끝이 머무는 곳입니다. 진중한 컬러와 수작업 골드 디테일이 만나 일상 속 작은 사치를 완성합니다.</p>
+
+    <div class="luxury-features">
+      <div class="lux-feat">
+        <div class="lux-feat-num">01</div>
+        <div class="lux-feat-name">이탈리안 벨벳</div>
+        <div class="lux-feat-desc">밀라노 직수입 패브릭. 깊은 미드나잇 블랙 톤.</div>
+      </div>
+      <div class="lux-feat">
+        <div class="lux-feat-num">02</div>
+        <div class="lux-feat-name">골드 핀 스티칭</div>
+        <div class="lux-feat-desc">헤드보드 수작업 퀼팅. 18K 도금 금속 단추.</div>
+      </div>
+      <div class="lux-feat">
+        <div class="lux-feat-num">03</div>
+        <div class="lux-feat-name">포켓 스프링</div>
+        <div class="lux-feat-desc">1,000개 독립 스프링. 파트너 무브먼트 차단.</div>
+      </div>
+      <div class="lux-feat">
+        <div class="lux-feat-num">04</div>
+        <div class="lux-feat-name">7구역 분할</div>
+        <div class="lux-feat-desc">체압 분산 최적화. 허리 집중 지지 구조.</div>
+      </div>
+    </div>
+
+    <div class="s03-price">
+      <div>
+        <div class="s03-price-label">Starting from</div>
+        <div class="s03-price-num">₩ 3,680,000</div>
+      </div>
+      <a href="#" class="btn-primary">주문 제작 문의</a>
+    </div>
+  </div>
+
+  <div class="s03-right">
+    <div class="s03-decor"></div>
+    <div class="mock-bed">
+      <!-- Luxury bed SVG -->
+      <svg viewBox="0 0 340 320" width="340" style="margin:auto;display:block;margin-top:100px;animation:float 7s ease-in-out infinite;">
+        <!-- Headboard -->
+        <rect x="0" y="0" width="340" height="170" rx="6" fill="#1A1208"/>
+        <rect x="4" y="4" width="332" height="162" rx="4" fill="none" stroke="#C9A96E" stroke-width="0.8" opacity="0.4"/>
+        <!-- Quilted pattern -->
+        <line x1="40" y1="0" x2="40" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="80" y1="0" x2="80" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="120" y1="0" x2="120" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="160" y1="0" x2="160" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="200" y1="0" x2="200" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="240" y1="0" x2="240" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="280" y1="0" x2="280" y2="170" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="0" y1="42" x2="340" y2="42" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="0" y1="84" x2="340" y2="84" stroke="#2A1E10" stroke-width="1"/>
+        <line x1="0" y1="126" x2="340" y2="126" stroke="#2A1E10" stroke-width="1"/>
+        <!-- Gold buttons at intersections -->
+        <circle cx="40" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="80" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="120" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="160" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="200" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="240" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="280" cy="42" r="3" fill="#C9A96E"/>
+        <circle cx="40" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="80" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="120" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="160" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="200" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="240" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="280" cy="84" r="3" fill="#C9A96E"/>
+        <circle cx="40" cy="126" r="3" fill="#C9A96E"/>
+        <circle cx="160" cy="126" r="3" fill="#C9A96E"/>
+        <circle cx="280" cy="126" r="3" fill="#C9A96E"/>
+        <!-- Gold top edge -->
+        <rect x="0" y="0" width="340" height="3" rx="1" fill="#C9A96E" opacity="0.8"/>
+        <!-- Mattress -->
+        <rect x="0" y="168" width="340" height="90" rx="4" fill="#2A2016"/>
+        <rect x="6" y="174" width="328" height="30" rx="3" fill="#352810" opacity="0.8"/>
+        <!-- Pillows -->
+        <rect x="20" y="172" width="120" height="70" rx="8" fill="#241C0E"/>
+        <rect x="200" y="172" width="120" height="70" rx="8" fill="#241C0E"/>
+        <rect x="25" y="177" width="110" height="60" rx="6" fill="#2C2210" stroke="#C9A96E" stroke-width="0.5" stroke-opacity="0.3"/>
+        <rect x="205" y="177" width="110" height="60" rx="6" fill="#2C2210" stroke="#C9A96E" stroke-width="0.5" stroke-opacity="0.3"/>
+        <!-- Throw blanket -->
+        <rect x="0" y="225" width="340" height="33" rx="0 0 4 4" fill="#3A2E1A"/>
+        <line x1="0" y1="225" x2="340" y2="225" stroke="#C9A96E" stroke-width="1" opacity="0.5"/>
+        <!-- Legs -->
+        <rect x="10" y="255" width="12" height="30" rx="2" fill="#C9A96E" opacity="0.7"/>
+        <rect x="318" y="255" width="12" height="30" rx="2" fill="#C9A96E" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="s03-gold-line"></div>
+  </div>
+</section>
+
+<!-- SECTION 04: NORDIC / SHELF -->
+<section class="s04" id="nordic">
+  <div class="s04-inner">
+    <div class="s04-header">
+      <div class="section-label" style="color:var(--forest)">04 — NORDIC LIVING</div>
+      <h2 class="s04-title">정리된<br><em>삶의</em> 공간</h2>
+      <p class="s04-subtitle">스칸디나비안 디자인 철학—필요한 것만, 아름답게. 수납과 디스플레이가 하나가 되는 리빙 컬렉션입니다.</p>
+    </div>
+
+    <div class="s04-products">
+      <!-- Product 1 -->
+      <div class="s04-product">
+        <div class="s04-product-visual" style="background:#E8E2D5;">
+          <svg viewBox="0 0 160 240" width="120" style="animation:float 5s ease-in-out infinite;">
+            <!-- Open shelf unit -->
+            <rect x="10" y="0" width="140" height="240" rx="4" fill="none"/>
+            <!-- Sides -->
+            <rect x="10" y="0" width="8" height="240" rx="2" fill="#C0B090"/>
+            <rect x="142" y="0" width="8" height="240" rx="2" fill="#C0B090"/>
+            <!-- Top/Bottom -->
+            <rect x="10" y="0" width="140" height="8" rx="2" fill="#C8B898"/>
+            <rect x="10" y="232" width="140" height="8" rx="2" fill="#C8B898"/>
+            <!-- Shelves -->
+            <rect x="10" y="78" width="140" height="7" rx="2" fill="#C0B090"/>
+            <rect x="10" y="155" width="140" height="7" rx="2" fill="#C0B090"/>
+            <!-- Books top shelf -->
+            <rect x="22" y="12" width="10" height="64" rx="1" fill="#8A9A8E"/>
+            <rect x="34" y="16" width="8" height="60" rx="1" fill="#C9A96E"/>
+            <rect x="44" y="12" width="12" height="64" rx="1" fill="#9A8A7A"/>
+            <rect x="58" y="18" width="8" height="58" rx="1" fill="#7A8A9A"/>
+            <rect x="68" y="12" width="10" height="64" rx="1" fill="#A07850"/>
+            <!-- Plant mid shelf -->
+            <rect x="100" y="100" width="20" height="48" rx="4" fill="#7A8A6E"/>
+            <ellipse cx="110" cy="98" rx="20" ry="14" fill="#5A8050"/>
+            <line x1="110" y1="98" x2="100" y2="80" stroke="#4A7040" stroke-width="1.5"/>
+            <line x1="110" y1="98" x2="120" y2="78" stroke="#4A7040" stroke-width="1.5"/>
+            <line x1="110" y1="98" x2="110" y2="75" stroke="#4A7040" stroke-width="1.5"/>
+            <!-- Basket bottom -->
+            <rect x="22" y="168" width="50" height="56" rx="4" fill="#C8B880"/>
+            <line x1="22" y1="178" x2="72" y2="178" stroke="#B0A070" stroke-width="1"/>
+            <line x1="22" y1="188" x2="72" y2="188" stroke="#B0A070" stroke-width="1"/>
+            <line x1="22" y1="198" x2="72" y2="198" stroke="#B0A070" stroke-width="1"/>
+            <!-- Books bottom right -->
+            <rect x="100" y="168" width="10" height="56" rx="1" fill="#8A6A50"/>
+            <rect x="112" y="172" width="10" height="52" rx="1" fill="#6A8070"/>
+            <rect x="124" y="168" width="10" height="56" rx="1" fill="#9A8878"/>
+            <!-- Legs -->
+            <rect x="24" y="238" width="6" height="14" rx="2" fill="#A09070"/>
+            <rect x="130" y="238" width="6" height="14" rx="2" fill="#A09070"/>
+          </svg>
+        </div>
+        <div class="s04-product-info">
+          <div class="s04-product-cat">오픈 선반</div>
+          <div class="s04-product-name">Björk 3단 선반</div>
+          <div class="s04-product-mat">화이트 오크 · 자연 오일 피니시</div>
+          <div class="s04-product-price">₩ 428,000</div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="s04-product">
+        <div class="s04-product-visual" style="background:#EDE8DF;">
+          <svg viewBox="0 0 160 240" width="110" style="animation:float 6s ease-in-out 0.5s infinite;">
+            <!-- TV console -->
+            <rect x="10" y="80" width="140" height="80" rx="6" fill="#D0C8B0"/>
+            <rect x="10" y="80" width="140" height="8" rx="3 3 0 0" fill="#DDD4B8"/>
+            <!-- Doors -->
+            <rect x="16" y="92" width="52" height="62" rx="3" fill="#C8C0A8"/>
+            <rect x="92" y="92" width="52" height="62" rx="3" fill="#C8C0A8"/>
+            <!-- Door handles -->
+            <circle cx="65" cy="123" r="4" fill="#A09070"/>
+            <circle cx="95" cy="123" r="4" fill="#A09070"/>
+            <!-- Legs -->
+            <rect x="28" y="158" width="8" height="30" rx="3" fill="#A09070"/>
+            <rect x="124" y="158" width="8" height="30" rx="3" fill="#A09070"/>
+            <!-- Small items on top -->
+            <rect x="24" y="56" width="14" height="26" rx="3" fill="#8A9A8E"/>
+            <rect x="122" y="60" width="14" height="22" rx="2" fill="#C9A96E" opacity="0.8"/>
+            <ellipse cx="80" cy="72" rx="22" ry="8" fill="#5A7050" opacity="0.7"/>
+            <rect x="76" y="56" width="8" height="18" rx="2" fill="#6A8060"/>
+          </svg>
+        </div>
+        <div class="s04-product-info">
+          <div class="s04-product-cat">TV 콘솔</div>
+          <div class="s04-product-name">Lund TV 장</div>
+          <div class="s04-product-mat">자작나무 · 140cm</div>
+          <div class="s04-product-price">₩ 618,000</div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="s04-product">
+        <div class="s04-product-visual" style="background:#E5DFD4;">
+          <svg viewBox="0 0 160 240" width="100" style="animation:float 5.5s ease-in-out 1s infinite;">
+            <!-- Wardrobe -->
+            <rect x="20" y="10" width="120" height="220" rx="4" fill="#C8C0A8"/>
+            <rect x="20" y="10" width="120" height="10" rx="3 3 0 0" fill="#D8D0B8"/>
+            <!-- Middle divider -->
+            <line x1="80" y1="10" x2="80" y2="230" stroke="#B8B0A0" stroke-width="2"/>
+            <!-- Left door -->
+            <rect x="24" y="24" width="52" height="200" rx="2" fill="#D0C8B0"/>
+            <!-- Right door -->
+            <rect x="84" y="24" width="52" height="200" rx="2" fill="#D0C8B0"/>
+            <!-- Handles -->
+            <rect x="71" y="118" width="5" height="24" rx="2" fill="#A09070"/>
+            <rect x="84" y="118" width="5" height="24" rx="2" fill="#A09070"/>
+            <!-- Door panel detail -->
+            <rect x="30" y="32" width="40" height="80" rx="2" fill="none" stroke="#C0B898" stroke-width="1"/>
+            <rect x="30" y="120" width="40" height="96" rx="2" fill="none" stroke="#C0B898" stroke-width="1"/>
+            <rect x="90" y="32" width="40" height="80" rx="2" fill="none" stroke="#C0B898" stroke-width="1"/>
+            <rect x="90" y="120" width="40" height="96" rx="2" fill="none" stroke="#C0B898" stroke-width="1"/>
+            <!-- Legs -->
+            <rect x="30" y="228" width="8" height="16" rx="2" fill="#A09070"/>
+            <rect x="122" y="228" width="8" height="16" rx="2" fill="#A09070"/>
+          </svg>
+        </div>
+        <div class="s04-product-info">
+          <div class="s04-product-cat">수납장</div>
+          <div class="s04-product-name">Hagen 드레스룸</div>
+          <div class="s04-product-mat">MDF · 3도어 · 화이트</div>
+          <div class="s04-product-price">₩ 892,000</div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="s04-product">
+        <div class="s04-product-visual" style="background:#EAEAE0;">
+          <svg viewBox="0 0 160 240" width="110" style="animation:float 6.5s ease-in-out 1.5s infinite;">
+            <!-- Side table with drawer -->
+            <rect x="30" y="60" width="100" height="120" rx="4" fill="#D0C8B0"/>
+            <rect x="30" y="60" width="100" height="8" rx="3 3 0 0" fill="#DDD4B8"/>
+            <!-- Drawer top -->
+            <rect x="36" y="72" width="88" height="40" rx="2" fill="#C8C0A8"/>
+            <circle cx="80" cy="92" r="5" fill="#A09070"/>
+            <!-- Drawer bottom -->
+            <rect x="36" y="116" width="88" height="58" rx="2" fill="#C0B8A0"/>
+            <!-- Legs -->
+            <rect x="40" y="178" width="10" height="42" rx="4" fill="#B0A888"/>
+            <rect x="110" y="178" width="10" height="42" rx="4" fill="#B0A888"/>
+            <!-- Items on top -->
+            <rect x="50" y="40" width="10" height="22" rx="3" fill="#8A9070"/>
+            <ellipse cx="55" cy="38" rx="12" ry="8" fill="#5A8050"/>
+            <rect x="90" y="44" width="24" height="18" rx="2" fill="#C9A96E" opacity="0.8"/>
+            <rect x="86" y="42" width="3" height="20" rx="1" fill="#8A7050"/>
+          </svg>
+        </div>
+        <div class="s04-product-info">
+          <div class="s04-product-cat">협탁</div>
+          <div class="s04-product-name">Vik 사이드 테이블</div>
+          <div class="s04-product-mat">참나무 · 2단 서랍</div>
+          <div class="s04-product-price">₩ 284,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="footer-cta-eyebrow">MAISON LIVING — 쇼룸 방문 예약</div>
+  <h2 class="footer-cta-title">직접 보고,<br><em>느끼고,</em> 선택하세요</h2>
+  <p class="footer-cta-sub">서울 성수 · 압구정 쇼룸에서 모든 컬렉션을 직접 체험하실 수 있습니다.<br>전담 인테리어 컨설턴트가 당신의 공간에 맞는 가구를 함께 찾아드립니다.</p>
+  <div class="footer-btns">
+    <a href="#" class="btn-primary">쇼룸 예약하기</a>
+    <a href="#" class="btn-ghost">카탈로그 신청</a>
+  </div>
+
+  <div class="footer-nav">
+    <div class="footer-logo">Maison</div>
+    <ul class="footer-links">
+      <li><a href="#">컬렉션</a></li>
+      <li><a href="#">인테리어 상담</a></li>
+      <li><a href="#">배송 · AS</a></li>
+      <li><a href="#">쇼룸</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 MAISON LIVING. All rights reserved.</div>
+  </div>
+</section>
+
+</body>
+</html>
